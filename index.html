@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Informatics and Data Analytics Laboratory | New York Institute of Technology</title>
+<meta name="description" content="Medical Informatics and Data Analytics Laboratory at New York Institute of Technology: research in medical informatics and health data analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1f3c; --navy2:#123a6b; --accent:#2f7df6; --teal:#1fc8b4;
+    --ink:#14202e; --muted:#5d6b7d; --line:#e4e9f0; --bg:#f5f7fb; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;background:transparent}
+  nav.scrolled{background:rgba(10,31,60,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--teal));display:grid;place-items:center}
+  nav ul{list-style:none;display:flex;gap:28px}
+  nav ul a{color:rgba(255,255,255,.82);font-weight:500;font-size:.95rem;transition:.2s}
+  nav ul a:hover{color:#fff}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:170px 0 120px;
+    background:radial-gradient(1200px 600px at 85% -10%,rgba(31,200,180,.35),transparent 60%),
+               radial-gradient(900px 500px at -10% 110%,rgba(47,125,246,.45),transparent 60%),
+               linear-gradient(160deg,var(--navy),var(--navy2))}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .hero .wrap{position:relative}
+  .eyebrow{display:inline-block;padding:6px 14px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.06);margin-bottom:22px}
+  .hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.08;max-width:820px;margin-bottom:22px}
+  .tagline{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:600;color:#fff;margin:-6px 0 14px}
+  .hero h1 span{background:linear-gradient(90deg,#8fc2ff,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:1.15rem;max-width:640px;color:rgba(255,255,255,.82);margin-bottom:34px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 24px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.2s;display:inline-block}
+  .btn-primary{background:#fff;color:var(--navy)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* STATS */
+  .stats{margin-top:-46px;position:relative;z-index:2}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(10,31,60,.12);overflow:hidden}
+  .stat{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--navy2)}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* SECTIONS */
+  section{padding:96px 0}
+  .kicker{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,3.5vw,2.6rem);line-height:1.15;margin-bottom:14px}
+  .lead{color:var(--muted);max-width:680px;font-size:1.05rem;margin-bottom:48px}
+  .white{background:#fff}
+
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .about-grid p{color:var(--muted);margin-bottom:16px}
+  .about-card{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:36px;position:relative;overflow:hidden}
+  .about-card::after{content:"";position:absolute;width:260px;height:260px;right:-80px;bottom:-80px;border-radius:50%;background:radial-gradient(circle,rgba(31,200,180,.45),transparent 70%)}
+  .about-card h3{font-size:1.1rem;margin-bottom:16px}
+  .about-card li{list-style:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:12px;align-items:flex-start;position:relative;z-index:1}
+  .about-card li:last-child{border:0}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:9px;flex:none}
+
+  /* RESEARCH */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:960px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.cards{grid-template-columns:1fr}}
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;transition:.25s}
+  .rcard:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,31,60,.1);border-color:transparent}
+  .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(47,125,246,.12),rgba(31,200,180,.18));color:var(--accent)}
+  .rcard h3{font-size:1.12rem;margin-bottom:8px}
+  .rcard p{color:var(--muted);font-size:.95rem}
+
+  /* PEOPLE */
+  .group-title{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 20px;display:flex;align-items:center;gap:14px}
+  .group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .people{display:grid;gap:24px;margin-bottom:56px}
+  .faculty{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .students{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .person{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+  .person:hover{box-shadow:0 18px 36px rgba(10,31,60,.1);transform:translateY(-4px)}
+  .faculty .person{display:flex;gap:22px;align-items:center}
+  .students .person{text-align:center}
+  .avatar{width:96px;height:96px;border-radius:50%;flex:none;object-fit:cover;display:grid;place-items:center;font-weight:700;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,var(--navy2),var(--accent));box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(47,125,246,.25)}
+  .students .avatar{margin:0 auto 16px;background:linear-gradient(135deg,var(--accent),var(--teal))}
+  .person h3{font-size:1.1rem}
+  .role{color:var(--accent);font-weight:600;font-size:.88rem;margin:2px 0 6px}
+  .person p{color:var(--muted);font-size:.9rem}
+  .socials{display:flex;gap:8px;margin-top:12px}
+  .students .socials{justify-content:center}
+  .socials a{font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--navy2);transition:.2s}
+  .socials a:hover{background:var(--accent);color:#fff}
+
+  /* PUBLICATIONS */
+  .pub-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:36px}
+  .pub-head .lead{margin-bottom:0}
+  .scholar-links{display:flex;gap:10px;flex-wrap:wrap}
+  .scholar-links a{padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:.88rem;color:var(--navy2);background:#fff}
+  .scholar-links a:hover{border-color:var(--accent);color:var(--accent)}
+  .pub{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .pub:first-child{border-top:1px solid var(--line)}
+  .year{font-family:Fraunces,serif;font-size:1.6rem;color:var(--accent);line-height:1}
+  .pub h3{font-size:1.08rem;margin-bottom:6px;line-height:1.4}
+  .authors{color:var(--muted);font-size:.93rem}
+  .authors b{color:var(--ink);font-weight:600}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .badge{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:6px;background:rgba(47,125,246,.1);color:var(--navy2)}
+  .badge.journal{background:rgba(31,200,180,.15);color:#0d7d70}
+  .meta a{font-size:.85rem;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tags span{font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:6px;background:rgba(31,200,180,.13);color:#0d7d70}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .filters button{font:inherit;font-size:.85rem;font-weight:600;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy2);cursor:pointer;transition:.2s}
+  .filters button:hover{border-color:var(--accent)}
+  .filters button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+  .count{color:var(--muted);font-size:.88rem;margin-left:auto;align-self:center}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;width:420px;height:420px;left:-140px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(47,125,246,.5),transparent 70%)}
+  .contact > *{position:relative}
+  .contact h2{color:#fff}
+  .contact p{color:rgba(255,255,255,.8)}
+  .contact address{font-style:normal;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:26px;line-height:1.9;color:rgba(255,255,255,.9)}
+  .contact address a{color:#8fc2ff}
+
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:10px 24px}
+    nav ul.open{display:flex}
+    nav ul li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .menu-btn{display:block}
+    .brand{font-size:.82rem;max-width:78vw;line-height:1.25}
+    .stats .grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .about-grid,.contact{grid-template-columns:1fr}
+    .contact{padding:36px}
+    .faculty .person{flex-direction:column;text-align:center}
+    .faculty .socials{justify-content:center}
+    .pub{grid-template-columns:1fr;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></span>
+      Medical Informatics and Data Analytics Laboratory
+    </a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Computer Science · New York Institute of Technology</div>
+    <h1><span>Medical Informatics</span><br>and Data Analytics Laboratory</h1>
+    <div class="tagline">Turning medical data into knowledge that improves care</div>
+    <p>We advance healthcare through medical informatics and data analytics, developing computational methods that help researchers and clinicians turn complex health data into better decisions and better outcomes.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#publications">View publications</a>
+      <a class="btn btn-ghost" href="#people">Meet the team</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat"><b>2</b><span>Faculty</span></div>
+      <div class="stat"><b>3</b><span>Student researchers</span></div>
+      <div class="stat"><b>15+</b><span>Papers in 2025–26</span></div>
+      <div class="stat"><b>NYC</b><span>Manhattan campus</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="kicker">About the lab</div>
+      <h2>Informatics and analytics for medicine</h2>
+      <p>The Medical Informatics and Data Analytics Laboratory is part of the Department of Computer Science at New York Institute of Technology. Modern healthcare generates vast and varied data. Our mission is to organize, analyze, and learn from that data in ways that are rigorous, useful, and trustworthy.</p>
+      <p>We bring together computer science, data science, statistics, and medicine. We work closely with clinical collaborators and share our findings through leading conferences and peer-reviewed journals.</p>
+    </div>
+    <div class="about-card reveal">
+      <h3>What we focus on</h3>
+      <ul>
+        <li><span class="dot"></span>Representing and managing biomedical knowledge</li>
+        <li><span class="dot"></span>Analyzing and modeling health data</li>
+        <li><span class="dot"></span>Supporting clinical decision-making</li>
+        <li><span class="dot"></span>Understanding medical images</li>
+        <li><span class="dot"></span>Digital and mobile health</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="white">
+  <div class="wrap">
+    <div class="kicker">Research</div>
+    <h2>Research areas</h2>
+    <p class="lead">Our research spans the path from raw health data to clinical insight.</p>
+    <div class="cards">
+      <div class="rcard reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></div>
+        <h3>Biomedical Informatics</h3>
+        <p>Organizing, representing, and maintaining biomedical knowledge so it can be shared and used reliably.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Clinical Decision Support</h3>
+        <p>Intelligent tools that help clinicians with diagnosis, documentation, and treatment decisions.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3>Medical Imaging</h3>
+        <p>Computational analysis of medical images to support detection, classification, and diagnosis.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Health Data Analytics</h3>
+        <p>Data mining, statistical modeling, and machine learning to find patterns and insights in health data.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Digital &amp; Mobile Health</h3>
+        <p>Mobile and wearable technologies that bring monitoring and care beyond the clinic.</p>
+      </div>
+      <div class="rcard reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Trustworthy &amp; Responsible AI</h3>
+        <p>Making sure computational methods in healthcare are reliable, fair, and transparent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <div class="kicker">Team</div>
+    <h2>People</h2>
+    <p class="lead">Two faculty members and three student researchers.</p>
+
+    <div class="group-title">Faculty</div>
+    <div class="people faculty">
+      <!-- PHOTO: replace <div class="avatar">HG</div> with <img class="avatar" src="images/gu.jpg" alt="Huanying Gu"> -->
+      <div class="person reveal">
+        <div class="avatar">HG</div>
+        <div>
+          <h3>Dr. Huanying (Helen) Gu</h3>
+          <div class="role">Principal Investigator · Professor of Computer Science</div>
+          <p>Dr. Gu works in biomedical informatics, biomedical terminologies such as SNOMED CT, big data analysis, and object-oriented modeling. Her research has been funded by NSF and NIH. She also serves as Associate Dean for Research &amp; Practice at NYIT.</p>
+          <div class="tags"><span>Biomedical Informatics</span><span>Biomedical Terminology</span><span>Big Data</span></div>
+          <div class="socials"><a href="https://scholar.google.com/citations?user=sTEfizUAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="mailto:EMAIL@nyit.edu">Email</a></div>
+        </div>
+      </div>
+      <div class="person reveal">
+        <div class="avatar">JC</div>
+        <div>
+          <h3>Dr. Jerry Q. Cheng</h3>
+          <div class="role">Co-Investigator · Computer Science</div>
+          <p>Dr. Cheng works in data science, statistical modeling and analysis, mobile computing, and healthcare applications. His work ranges from clinical AI to wearable and wireless sensing, published at venues such as IEEE INFOCOM and ACM MobiSys.</p>
+          <div class="tags"><span>Data Science</span><span>Statistical Modeling</span><span>Mobile Health</span></div>
+          <div class="socials"><a href="https://scholar.google.com/citations?user=n_uoQ6MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="mailto:EMAIL@nyit.edu">Email</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-title">Students</div>
+    <div class="people students">
+      <div class="person reveal">
+        <div class="avatar">KS</div>
+        <h3>Md Kamrul Siam</h3>
+        <div class="role">Ph.D. Candidate</div>
+        <p>Large language models for clinical reasoning, diagnostic trustworthiness, and multimodal clinical decision support</p>
+        <div class="socials">
+          <a href="mailto:ksiam01@nyit.edu">Email</a>
+          <a href="https://www.linkedin.com/in/siam116/">LinkedIn</a>
+        </div>
+      </div>
+      <div class="person reveal">
+        <div class="avatar">BH</div>
+        <h3>Bofan He</h3>
+        <div class="role">Ph.D. Candidate</div>
+        <p>Biomedical knowledge graphs, SNOMED CT relationship prediction, and graph neural networks</p>
+        <div class="socials"><a href="https://scholar.google.com/citations?user=wu4rXK0AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="mailto:EMAIL@nyit.edu">Email</a></div>
+      </div>
+      <div class="person reveal">
+        <div class="avatar">ZL</div>
+        <h3>Zheng Li</h3>
+        <div class="role">Ph.D. Candidate</div>
+        <p>Deep learning optimization, test-time adaptation, and time-series forecasting</p>
+        <div class="socials"><a href="https://scholar.google.com/citations?user=JccDEo4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="mailto:EMAIL@nyit.edu">Email</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="white">
+  <div class="wrap">
+    <div class="pub-head">
+      <div>
+        <div class="kicker">Publications</div>
+        <h2>Recent publications</h2>
+        <p class="lead">Selected recent work. See Google Scholar for full lists.</p>
+      </div>
+      <div class="scholar-links">
+        <a href="https://scholar.google.com/citations?user=sTEfizUAAAAJ&hl=en" target="_blank" rel="noopener">Dr. Gu on Scholar →</a>
+        <a href="https://scholar.google.com/citations?user=n_uoQ6MAAAAJ&hl=en" target="_blank" rel="noopener">Dr. Cheng on Scholar →</a>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="pub-list"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <div class="kicker" style="color:#8fc2ff">Get in touch</div>
+        <h2>Join or collaborate with us</h2>
+        <p>We welcome motivated students and collaborators in computer science, medical informatics, data science, and healthcare. Reach out with your CV and research interests.</p>
+      </div>
+      <address>
+        <strong>Medical Informatics and Data Analytics Laboratory</strong><br>
+        Department of Computer Science<br>
+        New York Institute of Technology<br>
+        1855 Broadway, New York, NY 10023<br>
+        <a href="mailto:EMAIL@nyit.edu">EMAIL@nyit.edu</a>
+      </address>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Medical Informatics and Data Analytics Laboratory · New York Institute of Technology</footer>
+
+<script>
+/* ============ PUBLICATIONS: add a new paper by copying one { ... } block ============
+   type: "journal" | "conference" | "preprint"      link: URL to the paper ("" to hide) */
+const PUBS = [
+  { year: 2026, type: "conference", link: "",
+    title: "From Closed-Set Classification to Open-Vocabulary Prediction: Stress Testing of SNOMED CT Relationship Prediction",
+    authors: "B. He, J. Q. Cheng, H. Gu",
+    venue: "IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies (CHASE) 2026" },
+  { year: 2026, type: "conference", link: "",
+    title: "Dynamic-Capacity Relational Graph Convolutional Networks for Large-Scale Biomedical Knowledge Graph Completion",
+    authors: "B. He, M. S. Lnu, H. Gu, J. Q. Cheng",
+    venue: "IEEE 14th International Conference on Healthcare Informatics (ICHI) 2026" },
+  { year: 2026, type: "conference", link: "",
+    title: "A Hybrid Classical-Quantum Machine Learning Framework for Tumor Mutation Classification: A Comprehensive Study of Quantum Optimizers in Medical Image Analysis",
+    authors: "M. J. H. Faruk, M. K. Siam, J. Q. Cheng, H. Gu, L. P. Dehner, M. He",
+    venue: "IEEE 14th International Conference on Healthcare Informatics (ICHI) 2026" },
+  { year: 2026, type: "conference", link: "",
+    title: "Reinforcement Learning-Guided Adaptive Fusion Model: Hybrid-Parametrized Quantum Circuits for Robust Histopathological Tumor Classification",
+    authors: "M. J. H. Faruk, M. K. Siam, J. Q. Cheng, H. Gu, L. P. Dehner, M. He",
+    venue: "IEEE 14th International Conference on Healthcare Informatics (ICHI) 2026" },
+  { year: 2026, type: "conference", link: "",
+    title: "Reinforcement-Guided Adaptive Multimodal Quantum Machine Learning Fusion with Generative AI Reasoning for Clinical Decision Support",
+    authors: "M. J. H. Faruk, J. Q. Cheng, H. Gu",
+    venue: "IEEE 14th International Conference on Healthcare Informatics (ICHI) 2026" },
+  { year: 2026, type: "journal", link: "",
+    title: "Non-intrusive Reprogrammable Device Authentication Using Low-cost Motion Sensors in Wearables",
+    authors: "J. Q. Cheng, B. He, Y. Wang, Z. Wang, T. Zhao, H. Wan",
+    venue: "ACM Transactions on Internet of Things 7(2)" },
+  { year: 2026, type: "preprint", link: "https://arxiv.org/abs/2604.04552",
+    title: "StableTTA: Improving Vision Model Performance by Training-free Test-Time Adaptation Methods",
+    authors: "Z. Li, J. Q. Cheng, H. Gu",
+    venue: "arXiv:2604.04552" },
+  { year: 2026, type: "preprint", link: "https://arxiv.org/abs/2602.02288",
+    title: "AROpt: An Optimization Method for Autoregressive Time Series Forecasting",
+    authors: "Z. Li, J. Q. Cheng, H. Gu",
+    venue: "arXiv:2602.02288" },
+  { year: 2025, type: "journal", link: "https://www.nature.com/articles/s41598-025-31010-4",
+    title: "Benchmarking Large Language Models on the United States Medical Licensing Examination for Clinical Reasoning and Medical Licensing Scenarios",
+    authors: "M. K. Siam, A. Varela, M. J. H. Faruk, J. Q. Cheng, H. Gu, A. A. Maruf, Z. Aung",
+    venue: "Scientific Reports 16(1), 1387" },
+  { year: 2025, type: "journal", link: "",
+    title: "Multimodal Models in Healthcare: Methods, Challenges, and Future Directions for Enhanced Clinical Decision Support",
+    authors: "M. K. Siam, M. J. H. Faruk, B. He, J. Q. Cheng, H. Gu",
+    venue: "Information 16(11), 971" },
+  { year: 2025, type: "conference", link: "https://arxiv.org/abs/2510.16057",
+    title: "Fusion-Augmented Large Language Models: Boosting Diagnostic Trustworthiness via Model Consensus",
+    authors: "M. K. Siam, M. J. H. Faruk, J. Q. Cheng, H. Gu",
+    venue: "IEEE EMBS International Conference on Biomedical and Health Informatics (BHI) 2025" },
+  { year: 2025, type: "journal", link: "",
+    title: "LossTransform: Reformulating the Loss Function for Contrastive Learning",
+    authors: "Z. Li, J. Q. Cheng, H. Gu",
+    venue: "Information 16(12), 1068" },
+  { year: 2025, type: "journal", link: "",
+    title: "A Globally Optimal Alternative to MLP",
+    authors: "Z. Li, J. Q. Cheng, H. Gu",
+    venue: "Information 16(10), 921" },
+  { year: 2025, type: "conference", link: "",
+    title: "Static and Dynamic Embedding Approaches to Identify Is-A Relations in SNOMED CT",
+    authors: "B. He, J. Q. Cheng, H. Gu",
+    venue: "IEEE 13th International Conference on Healthcare Informatics (ICHI) 2025" },
+  { year: 2025, type: "conference", link: "",
+    title: "Deep Learning-Based Multi-Class Model in WSIs: Vision Transformer for Distinguishing Cancer, Tumor, Mitosis, Red Blood Cells, and Karyorrhexis",
+    authors: "M. J. H. Faruk, B. He, J. Q. Cheng, H. Gu, L. P. Dehner, M. He",
+    venue: "ACM/IEEE International Conference on Connected Health (CHASE) 2025" }
+  // Add more: { year: 2026, type: "conference", link: "", title: "...", authors: "...", venue: "..." },
+];
+const LAB = ["M. K. Siam","B. He","Z. Li","H. Gu","J. Q. Cheng"]; // bolded in author lists
+const FILTERS = [["All",""],["Md Kamrul Siam","M. K. Siam"],["Bofan He","B. He"],["Zheng Li","Z. Li"]];
+const typeLabel = {journal:"Journal",conference:"Conference",preprint:"Preprint"};
+PUBS.sort((a,b)=>b.year-a.year);
+function renderPubs(who){
+  const list = PUBS.filter(p=>!who || p.authors.split(", ").includes(who));
+  document.getElementById("pub-list").innerHTML = list.map(p=>{
+    let a = p.authors.split(", ").map(n=>LAB.includes(n)?"<b>"+n+"</b>":n).join(", ");
+    return `<div class="pub"><div class="year">${p.year}</div><div>
+      <h3>${p.title}</h3><div class="authors">${a}</div>
+      <div class="meta"><span class="badge ${p.type==='journal'?'journal':''}">${typeLabel[p.type]||p.type}</span>
+      <span class="authors"><em>${p.venue}</em></span>${p.link?`<a href="${p.link}" target="_blank" rel="noopener">Read paper →</a>`:""}</div>
+    </div></div>`;
+  }).join("");
+  document.getElementById("count").textContent = list.length + " papers";
+}
+document.getElementById("filters").innerHTML =
+  FILTERS.map(([l,k],i)=>`<button data-k="${k}" class="${i?'':'on'}">${l}</button>`).join("") + '<span class="count" id="count"></span>';
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); renderPubs(b.dataset.k);
+}));
+renderPubs("");
+
+/* nav background on scroll */
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40));
+document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>document.getElementById("menu").classList.remove("open")));
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* animated network background in hero */
+(function(){
+  const c=document.getElementById("net"),x=c.getContext("2d");let w,h,pts;
+  function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;
+    pts=Array.from({length:Math.min(70,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+  function draw(){x.clearRect(0,0,w,h);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      x.fillStyle="rgba(143,194,255,.8)";x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){x.strokeStyle=`rgba(143,194,255,${.25*(1-d/130)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+    requestAnimationFrame(draw)}
+  addEventListener("resize",size);size();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();
+})();
+</script>
+</body>
+</html>
